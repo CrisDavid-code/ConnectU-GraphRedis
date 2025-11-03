@@ -1,0 +1,29 @@
+# === Redis ===
+
+HSET estudiante:1 nombre "David Aguilar" edad "28" carrera "Ingeniería de Sistemas"
+
+# Cursos visitados
+LPUSH estudiante:1:cursos "Bases de Datos II" "NoSQL Avanzado" "Arquitectura de Computadoras"
+
+# Grupos populares
+ZADD grupos_populares 100 "Análisis de Datos" 80 "NoSQL Avanzado" 70 "Machine Learning"
+
+
+
+# === Consultas de verificación ===
+
+# Información del estudiante
+HGETALL estudiante:1
+
+# Últimos 3 cursos visitados
+LRANGE estudiante:1:cursos 0 2
+
+# Los 3 grupos más populares con su puntaje
+ZREVRANGE grupos_populares 0 2 WITHSCORES
+
+
+
+# === Borrar ===
+# DEL estudiante:1
+# DEL estudiante:1:cursos
+# DEL grupos_populares
